@@ -38,6 +38,9 @@ class ApiFlowTest {
         String base = "/api/v1/dashboards/" + id;
         assertTrue(ok("GET", users + "/dashboards", anna, null).contains("Home"));
         ok("PUT", users + "/dashboards/" + id, anna, "{\"title\":\"Family\"}");
+        // saving the profile with an empty password field keeps the old password
+        ok("PUT", users, anna, "{\"userEmail\":\"anna@example.org\",\"userPassword\":\"\"}");
+        login("anna");
 
         long category = number(ok("POST", base + "/categories", anna, "{\"name\":\"Food\",\"description\":\"d\"}"), "$.id");
         ok("POST", base + "/categories/" + category + "/priorities?priority=3", anna, null);
