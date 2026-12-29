@@ -12,10 +12,9 @@ updates:
         update-types: [minor, patch]
   - package-ecosystem: docker
     directory: /
-    # a new Java or PostgreSQL generation is a decision for a person, not an automatic update
     ignore:
-      - dependency-name: '*'
-        update-types: [version-update:semver-major]
+      - dependency-name: maven
+      - dependency-name: eclipse-temurin
     schedule:
       interval: monthly
     cooldown:
@@ -25,7 +24,7 @@ updates:
         update-types: [minor, patch]
   - package-ecosystem: docker-compose
     directory: /
-    # a new Java or PostgreSQL generation is a decision for a person, not an automatic update
+    # a new database generation needs its data moved by a person
     ignore:
       - dependency-name: '*'
         update-types: [version-update:semver-major]
