@@ -1,0 +1,47 @@
+# Newest versions arrive as pull requests once a month and are merged when the build passes.
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      minor:
+        update-types: [minor, patch]
+  - package-ecosystem: docker
+    directory: /
+    # a new Java or PostgreSQL generation is a decision for a person, not an automatic update
+    ignore:
+      - dependency-name: '*'
+        update-types: [version-update:semver-major]
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      minor:
+        update-types: [minor, patch]
+  - package-ecosystem: docker-compose
+    directory: /
+    # a new Java or PostgreSQL generation is a decision for a person, not an automatic update
+    ignore:
+      - dependency-name: '*'
+        update-types: [version-update:semver-major]
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      minor:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      minor:
+        update-types: [minor, patch]

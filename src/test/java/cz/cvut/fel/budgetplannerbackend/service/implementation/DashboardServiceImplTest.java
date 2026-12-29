@@ -447,6 +447,7 @@ class DashboardServiceImplTest {
         when(userRepository.findById(userId)).thenReturn(Optional.of(testUser));
         when(userRepository.findUserByUserNameOrUserEmail(usernameOrEmail)).thenReturn(Optional.of(userToAdd));
         when(dashboardAccessRepository.findByUserIdAndDashboardId(userId, dashboardId)).thenReturn(Optional.of(existingAccess));
+        when(dashboardAccessRepository.findByUserIdAndDashboardId(userToAdd.getId(), dashboardId)).thenReturn(Optional.empty());
         when(accessLevelRepository.findByLevel(EAccessLevel.VIEWER)).thenReturn(Optional.of(viewerAccessLevel));
         when(roleRepository.findByName(ERole.NONE)).thenReturn(Optional.of(noneRole));
 

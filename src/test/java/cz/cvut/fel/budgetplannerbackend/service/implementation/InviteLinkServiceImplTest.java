@@ -107,7 +107,7 @@ class InviteLinkServiceImplTest {
         when(inviteLinkRepository.findByLink(testInviteLink.getLink())).thenReturn(Optional.of(testInviteLink));
 
         // Act
-        inviteLinkService.activateLink(testInviteLink.getLink());
+        inviteLinkService.activateLink(testDashboard.getId(), testInviteLink.getLink());
 
         // Assert
         verify(inviteLinkRepository, times(1)).findByLink(testInviteLink.getLink());
@@ -121,7 +121,7 @@ class InviteLinkServiceImplTest {
         when(inviteLinkRepository.findByLink(testInviteLink.getLink())).thenReturn(Optional.of(testInviteLink));
 
         // Act
-        inviteLinkService.deactivateLink(testInviteLink.getLink());
+        inviteLinkService.deactivateLink(testDashboard.getId(), testInviteLink.getLink());
 
         // Assert
         verify(inviteLinkRepository, times(1)).findByLink(testInviteLink.getLink());

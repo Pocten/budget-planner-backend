@@ -1,5 +1,7 @@
 package cz.cvut.fel.budgetplannerbackend.controller;
 
+import cz.cvut.fel.budgetplannerbackend.entity.enums.EAccessLevel;
+import cz.cvut.fel.budgetplannerbackend.security.utils.SecurityUtils;
 import cz.cvut.fel.budgetplannerbackend.dto.InviteLinkDto;
 import cz.cvut.fel.budgetplannerbackend.security.model.CustomUserDetails;
 import cz.cvut.fel.budgetplannerbackend.service.implementation.InviteLinkServiceImpl;
@@ -20,6 +22,7 @@ import java.time.LocalDateTime;
 @RequiredArgsConstructor
 public class InviteLinkController {
 
+    private final SecurityUtils securityUtils;
     private final InviteLinkServiceImpl inviteLinkService; // Service class for handling invite link operations.
 
     /**
@@ -30,6 +33,7 @@ public class InviteLinkController {
      */
     @PostMapping
     public ResponseEntity<InviteLinkDto> createInviteLink(@PathVariable Long dashboardId) {
+        securityUtils.checkDashboardAccess(dashboardId, EAccessLevel.EDITOR);
         // Create a new InviteLinkDto object with default values (expiry date 30 days from now and active).
         InviteLinkDto newInviteLink = new InviteLinkDto(null, null, LocalDateTime.now().plusDays(30), true, dashboardId);
         InviteLinkDto createdInviteLinkDto = inviteLinkService.createInviteLink(newInviteLink); // Create the invite link using the service.
@@ -43,8 +47,9 @@ public class InviteLinkController {
      * @return A ResponseEntity with a success message and an HTTP status of 200 OK.
      */
     @PutMapping("/activate/{link}")
-    public ResponseEntity<String> activateLink(@PathVariable String link) {
-        inviteLinkService.activateLink(link); // Activate the link using the service.
+    public ResponseEntity<String> activateLink(@PathVariable Long dashboardId, @PathVariable String link) {
+        securityUtils.checkDashboardAccess(dashboardId, EAccessLevel.EDITOR);
+        inviteLinkService.activateLink(dashboardId, link); // Activate the link using the service.
         return ResponseEntity.ok("Link activated successfully."); // Return a success message with an OK status.
     }
 
@@ -55,8 +60,9 @@ public class InviteLinkController {
      * @return A ResponseEntity with a success message and an HTTP status of 200 OK.
      */
     @PutMapping("/deactivate/{link}")
-    public ResponseEntity<String> deactivateLink(@PathVariable String link) {
-        inviteLinkService.deactivateLink(link); // Deactivate the link using the service.
+    public ResponseEntity<String> deactivateLink(@PathVariable Long dashboardId, @PathVariable String link) {
+        securityUtils.checkDashboardAccess(dashboardId, EAccessLevel.EDITOR);
+        inviteLinkService.deactivateLink(dashboardId, link); // Deactivate the link using the service.
         return ResponseEntity.ok("Link deactivated successfully."); // Return a success message with an OK status.
     }
 

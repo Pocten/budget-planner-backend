@@ -149,7 +149,7 @@ class CategoryPriorityServiceImplTest {
         when(categoryPriorityRepository.findByUserIdAndCategoryIdAndDashboardId(anyLong(), anyLong(), anyLong())).thenReturn(Optional.empty());
         when(categoryPriorityMapper.toEntity(any(CategoryPriorityDto.class))).thenReturn(categoryPriority1);
         when(userRepository.findById(anyLong())).thenReturn(Optional.of(user1));
-        when(categoryRepository.findById(anyLong())).thenReturn(Optional.of(testCategory));
+        when(categoryRepository.findByIdAndDashboardId(anyLong(), anyLong())).thenReturn(Optional.of(testCategory));
         when(dashboardRepository.findById(anyLong())).thenReturn(Optional.of(testDashboard));
         when(categoryPriorityRepository.save(any(CategoryPriority.class))).thenReturn(categoryPriority1);
         when(categoryPriorityMapper.toDto(any(CategoryPriority.class))).thenReturn(testCategoryPriorityDto);

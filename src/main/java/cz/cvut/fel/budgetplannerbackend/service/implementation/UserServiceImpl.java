@@ -112,7 +112,7 @@ public class UserServiceImpl implements UserService {
             if (userDto.userEmail() != null) {
                 existingUser.setUserEmail(userDto.userEmail());
             }
-            if (userDto.userPassword() != null) {
+            if (userDto.userPassword() != null && !userDto.userPassword().isBlank()) {
                 existingUser.setUserPassword(passwordEncoder.encode(userDto.userPassword()));
             }
 

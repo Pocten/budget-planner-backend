@@ -139,7 +139,7 @@ class FinancialRecordServiceImplTest {
         when(securityUtils.getCurrentUser()).thenReturn(testUser);
         doNothing().when(securityUtils).checkDashboardAccess(anyLong(), eq(EAccessLevel.EDITOR));
         when(dashboardRepository.findById(dashboardId)).thenReturn(Optional.of(testDashboard));
-        when(categoryRepository.findById(categoryId)).thenReturn(Optional.of(testCategory));
+        when(categoryRepository.findByIdAndDashboardId(categoryId, dashboardId)).thenReturn(Optional.of(testCategory));
         when(financialRecordRepository.save(any(FinancialRecord.class))).thenAnswer(invocation -> {
             FinancialRecord savedRecord = invocation.getArgument(0);
             savedRecord.setId(1L);
@@ -173,7 +173,7 @@ class FinancialRecordServiceImplTest {
 
         doNothing().when(securityUtils).checkDashboardAccess(anyLong(), eq(EAccessLevel.EDITOR));
         when(financialRecordRepository.findByIdAndDashboardId(recordId, dashboardId)).thenReturn(Optional.of(testRecord));
-        when(categoryRepository.findById(categoryId)).thenReturn(Optional.of(testCategory));
+        when(categoryRepository.findByIdAndDashboardId(categoryId, dashboardId)).thenReturn(Optional.of(testCategory));
         when(financialRecordRepository.save(any(FinancialRecord.class))).thenReturn(testRecord);
         when(financialRecordMapper.toDto(any(FinancialRecord.class))).thenReturn(financialRecordDto);
 
