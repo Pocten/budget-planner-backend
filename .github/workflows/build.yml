@@ -16,6 +16,8 @@ jobs:
       - uses: actions/setup-java@v6
         with: {distribution: temurin, java-version: '25', cache: maven}
       - run: mvn -B verify
+      # the image is built too, so an update of its base cannot be merged without being tried
+      - run: docker build .
 
   # Dependabot's requests are merged by themselves, but only after the build above has passed.
   merge-dependabot:
