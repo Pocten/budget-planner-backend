@@ -47,7 +47,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         // Get the JWT token from the Authorization header of the request.
         String jwt = getJwtFromRequest(request);
 
-        LOG.info("JWT from request: {}", jwt);
 
         // If a JWT token is present and valid:
         if (jwt != null && tokenProvider.validateToken(jwt)) {
@@ -66,7 +65,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             LOG.info("Authentication set in security context for: {}", username);
         } else {
             // Log a warning if no valid JWT is found.
-            LOG.warn("No valid JWT found, continuing filter chain without authentication");
+            LOG.debug("No valid JWT found, continuing filter chain without authentication");
         }
 
         // Continue processing the request through the filter chain.

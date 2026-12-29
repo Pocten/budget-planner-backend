@@ -1,5 +1,6 @@
 package cz.cvut.fel.budgetplannerbackend.controller;
 
+import cz.cvut.fel.budgetplannerbackend.security.utils.SecurityUtils;
 import cz.cvut.fel.budgetplannerbackend.dto.DashboardDto;
 import cz.cvut.fel.budgetplannerbackend.dto.members.DashboardMemberDto;
 import cz.cvut.fel.budgetplannerbackend.dto.members.MemberRequestDto;
@@ -30,6 +31,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DashboardController {
 
+    private final SecurityUtils securityUtils;
     private final DashboardServiceImpl dashboardService;
     private final DashboardRoleServiceImpl dashboardRoleService;
     private final DashboardAccessServiceImpl dashboardAccessService;
@@ -169,6 +171,8 @@ public class DashboardController {
      */
     @PostMapping("/{dashboardId}/assign-role")
     public ResponseEntity<?> assignRoleToUserInDashboard(@PathVariable Long userId, @PathVariable Long dashboardId, @RequestBody RoleDto roleDto) {
+        boolean ownRole = securityUtils.getCurrentUser().getId().equals(userId);
+        securityUtils.checkDashboardAccess(dashboardId, ownRole ? EAccessLevel.VIEWER : EAccessLevel.EDITOR);
         try {
             ERole role = ERole.valueOf(String.valueOf(roleDto.role())); // Convert the role from the DTO to an ERole enum.
             dashboardRoleService.assignRoleToUserInDashboard(userId, dashboardId, role); // Assign the role using the service.

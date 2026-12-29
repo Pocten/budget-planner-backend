@@ -92,10 +92,11 @@ public class InviteLinkServiceImpl implements InviteLinkService {
      */
     @Override
     @Transactional
-    public void activateLink(String link) {
+    public void activateLink(Long dashboardId, String link) {
         LOG.debug("Activating invite link: {}", link);
         // Find the invite link by its unique identifier.
         InviteLink inviteLink = inviteLinkRepository.findByLink(link)
+                .filter(found -> found.getDashboard().getId().equals(dashboardId))
                 .orElseThrow(() -> new EntityNotFoundException("Invite link not found: " + link));
 
         inviteLink.setActive(true); // Activate the link.
@@ -111,10 +112,11 @@ public class InviteLinkServiceImpl implements InviteLinkService {
      */
     @Override
     @Transactional
-    public void deactivateLink(String link) {
+    public void deactivateLink(Long dashboardId, String link) {
         LOG.debug("Deactivating invite link: {}", link);
         // Find the invite link by its unique identifier.
         InviteLink inviteLink = inviteLinkRepository.findByLink(link)
+                .filter(found -> found.getDashboard().getId().equals(dashboardId))
                 .orElseThrow(() -> new EntityNotFoundException("Invite link not found: " + link));
 
         inviteLink.setActive(false); // Deactivate the link.
@@ -143,6 +145,10 @@ public class InviteLinkServiceImpl implements InviteLinkService {
 
         // Check if the link is not expired.
         if (inviteLink.getExpiryDate().isAfter(LocalDateTime.now())) {
+            if (dashboardAccessService.getAccessibleDashboardIds(userId).contains(inviteLink.getDashboard().getId())) {
+                return true; // Already a member: keep the rights and the role.
+            }
+
             // Grant VIEWER access to the user for the dashboard associated with the invite link.
             dashboardAccessService.grantAccess(userId, inviteLink.getDashboard().getId(), EAccessLevel.VIEWER);
             LOG.info("Granted access to user {} for dashboard ID {} via invite link {}", userId, inviteLink.getDashboard().getId(), link);

@@ -1,5 +1,6 @@
 package cz.cvut.fel.budgetplannerbackend.config;
 
+import cz.cvut.fel.budgetplannerbackend.security.jwt.JwtAuthenticationEntryPoint;
 import cz.cvut.fel.budgetplannerbackend.security.jwt.JwtAuthenticationFilter;
 import cz.cvut.fel.budgetplannerbackend.security.jwt.JwtTokenProvider;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,9 +56,11 @@ public class SecurityConfig {
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll() // Allow unrestricted access to Swagger UI.
                         .requestMatchers("/", "/home", "/registration", "/api/auth/**").permitAll() // Allow unrestricted access to home, registration, and authentication endpoints.
                         .requestMatchers("/api/v1/dashboards/*/invite-links/use/**").permitAll() // Allow unrestricted access to invite link usage endpoints.
+                        .requestMatchers("/error", "/actuator/health").permitAll()
                         .anyRequest().authenticated() // All other requests require authentication.
                 )
                 // Add the JWT authentication filter before the UsernamePasswordAuthenticationFilter.
+                .exceptionHandling(errors -> errors.authenticationEntryPoint(new JwtAuthenticationEntryPoint()))
                 .addFilterBefore(new JwtAuthenticationFilter(tokenProvider, userDetailsService), UsernamePasswordAuthenticationFilter.class)
                 .cors(Customizer.withDefaults()); // Enable CORS with default configuration.
 
@@ -83,9 +86,8 @@ public class SecurityConfig {
      */
     @Bean
     public DaoAuthenticationProvider daoAuthenticationProvider() {
-        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
         provider.setPasswordEncoder(passwordEncoder()); // Set the password encoder for hashing passwords.
-        provider.setUserDetailsService(userDetailsService); // Set the UserDetailsService to load user details.
         return provider; // Return the configured provider.
     }
 }

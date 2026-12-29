@@ -9,9 +9,9 @@ public interface InviteLinkService {
 
     void checkAndRefreshLinks();
 
-    void activateLink(String link);
+    void activateLink(Long dashboardId, String link);
 
-    void deactivateLink(String link);
+    void deactivateLink(Long dashboardId, String link);
 
     boolean useInviteLink(String link, Long userId);
 }

@@ -88,7 +88,7 @@ public class FinancialRecordServiceImpl implements FinancialRecordService {
 
         Category category = null;
         if (financialRecordDto.category() != null && financialRecordDto.category().id() != null) {
-            category = categoryRepository.findById(financialRecordDto.category().id())
+            category = categoryRepository.findByIdAndDashboardId(financialRecordDto.category().id(), dashboardId)
                     .orElseThrow(() -> new EntityNotFoundException("Category not found with id: " + financialRecordDto.category().id()));
         }
 
@@ -132,7 +132,7 @@ public class FinancialRecordServiceImpl implements FinancialRecordService {
         financialRecord.setType(financialRecordDto.type() != null ? financialRecordDto.type() : financialRecord.getType());
 
         if (financialRecordDto.category() != null && financialRecordDto.category().id() != null) {
-            Category category = categoryRepository.findById(financialRecordDto.category().id())
+            Category category = categoryRepository.findByIdAndDashboardId(financialRecordDto.category().id(), dashboardId)
                     .orElseThrow(() -> new EntityNotFoundException("Category not found with id: " + financialRecordDto.category().id()));
             financialRecord.setCategory(category);
         } else {

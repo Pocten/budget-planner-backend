@@ -261,6 +261,10 @@ public class DashboardServiceImpl implements DashboardService {
         User userToAdd = userRepository.findUserByUserNameOrUserEmail(usernameOrEmail)
                 .orElseThrow(() -> new EntityNotFoundException("User not found with username/email: " + usernameOrEmail));
 
+        if (dashboardAccessRepository.findByUserIdAndDashboardId(userToAdd.getId(), dashboardId).isPresent()) {
+            return; // Already a member.
+        }
+
         // Check if the user initiating the add operation has at least VIEWER access
         Optional<DashboardAccess> access = dashboardAccessRepository.findByUserIdAndDashboardId(userId, dashboardId);
         if (access.isPresent() && access.get().getAccessLevel().getLevel() == EAccessLevel.NONE) {

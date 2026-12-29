@@ -56,7 +56,7 @@ public class CategoryPriorityServiceImpl implements CategoryPriorityService {
         LOG.info("Setting priority for userId: {}, categoryId: {}, dashboardId: {}, priority: {}",
                 currentUser.getId(), categoryPriorityDto.categoryId(), categoryPriorityDto.dashboardId(), categoryPriorityDto.priority());
 
-        securityUtils.checkAuthenticatedUser(currentUser.getId()); // Verify that the current user is authorized.
+        securityUtils.checkDashboardAccess(categoryPriorityDto.dashboardId(), EAccessLevel.VIEWER);
 
         // Check if a priority already exists for this user, category, and dashboard.
         Optional<CategoryPriority> existingCategoryPriority = categoryPriorityRepository.findByUserIdAndCategoryIdAndDashboardId(
@@ -72,7 +72,7 @@ public class CategoryPriorityServiceImpl implements CategoryPriorityService {
         // Set the User, Category, and Dashboard entities for the CategoryPriority object.
         categoryPriority.setUser(userRepository.findById(currentUser.getId())
                 .orElseThrow(() -> new EntityNotFoundException("User not found with id: " + currentUser.getId())));
-        categoryPriority.setCategory(categoryRepository.findById(categoryPriorityDto.categoryId())
+        categoryPriority.setCategory(categoryRepository.findByIdAndDashboardId(categoryPriorityDto.categoryId(), categoryPriorityDto.dashboardId())
                 .orElseThrow(() -> new EntityNotFoundException("Category not found with id: " + categoryPriorityDto.categoryId())));
         categoryPriority.setDashboard(dashboardRepository.findById(categoryPriorityDto.dashboardId())
                 .orElseThrow(() -> new EntityNotFoundException("Dashboard not found with id: " + categoryPriorityDto.dashboardId())));
@@ -98,7 +98,7 @@ public class CategoryPriorityServiceImpl implements CategoryPriorityService {
         LOG.info("Updating priority for userId: {}, categoryId: {}, dashboardId: {}, priority: {}",
                 currentUser.getId(), categoryPriorityDto.categoryId(), categoryPriorityDto.dashboardId(), categoryPriorityDto.priority());
 
-        securityUtils.checkAuthenticatedUser(currentUser.getId());
+        securityUtils.checkDashboardAccess(categoryPriorityDto.dashboardId(), EAccessLevel.VIEWER);
 
         // Retrieve the existing category priority from the database.
         CategoryPriority categoryPriority = categoryPriorityRepository.findByUserIdAndCategoryIdAndDashboardId(

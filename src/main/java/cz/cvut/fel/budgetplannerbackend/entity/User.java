@@ -1,5 +1,6 @@
 package cz.cvut.fel.budgetplannerbackend.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -33,6 +34,7 @@ public class User {
     @NotBlank(message = "Email is required")
     private String userEmail;
 
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(name = "user_password", nullable = false)
     @NotBlank(message = "Password is required")
     private String userPassword;

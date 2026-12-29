@@ -1,6 +1,6 @@
 package cz.cvut.fel.budgetplannerbackend.security.jwt;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -47,7 +47,7 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
         body.put("path", request.getServletPath()); // Include the request path.
 
         // Use Jackson's ObjectMapper to serialize the error details to JSON and write them to the response output stream.
-        final ObjectMapper mapper = new ObjectMapper();
+        final JsonMapper mapper = JsonMapper.builder().build();
         mapper.writeValue(response.getOutputStream(), body);
     }
 }

@@ -1,7 +1,7 @@
 openapi: 3.0.0
 servers:
   - description: Budget Planner API
-    url: https://budget-planner-backend-c5122df5a273.herokuapp.com/api/v1
+    url: http://localhost:8081/api/v1
 info:
   version: "1.0.0"
   title: Budget Planner API

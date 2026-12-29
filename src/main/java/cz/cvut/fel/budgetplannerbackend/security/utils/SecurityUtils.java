@@ -1,6 +1,7 @@
 package cz.cvut.fel.budgetplannerbackend.security.utils;
 
 
+import org.springframework.transaction.annotation.Transactional;
 import cz.cvut.fel.budgetplannerbackend.entity.DashboardAccess;
 import cz.cvut.fel.budgetplannerbackend.entity.User;
 import cz.cvut.fel.budgetplannerbackend.entity.enums.EAccessLevel;
@@ -62,6 +63,7 @@ public class SecurityUtils {
      * @param minimumAccessLevel The minimum access level required.
      * @throws AccessDeniedException If the user does not have the required access level.
      */
+    @Transactional(readOnly = true)
     public void checkDashboardAccess(Long dashboardId, EAccessLevel minimumAccessLevel) {
         User currentUser = getCurrentUser();
         DashboardAccess access = dashboardAccessRepository.findByUserIdAndDashboardId(currentUser.getId(), dashboardId)
